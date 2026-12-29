@@ -125,6 +125,15 @@
     /* =========================================
        APLICACIÓN GLOBAL DE VARIABLES
        ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     body {
       font-family: var(--font-body);
       background-color: var(--bg-body);
@@ -209,8 +218,14 @@
     }
     .theme-pill.active {
       border-color: var(--accent);
-      transform: scale(1.04);
+      transform: scale(1.03);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    /* Título fluido para móvil y escritorio */
+    .hero-title {
+      font-size: clamp(1.75rem, 7vw, 3rem);
+      line-height: 1.15;
     }
 
     /* Ocultar scrollbar en móvil */
@@ -246,18 +261,18 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- BANNER SUPERIOR FIJO -->
-  <div class="theme-banner sticky top-0 z-40 w-full px-4 py-2 text-center text-xs sm:text-sm font-bold shadow-md">
-    <i class="fa-solid fa-circle-info mr-1.5"></i>
+  <div class="theme-banner sticky top-0 z-40 w-full px-3 py-1.5 text-center text-[11px] sm:text-xs font-bold leading-snug shadow-md">
+    <i class="fa-solid fa-circle-info mr-1"></i>
     Este sitio web es solo una demostración — No es una tienda real ni se realizan ventas.
   </div>
 
   <!-- BARRA DESTACADA: SELECTOR DE TEMAS CON FLECHA ANIMADA -->
   <section aria-label="Selector de temas" class="relative z-30 border-b border-[var(--border-color)] theme-surface">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
       
       <!-- Indicador llamativo con flecha -->
-      <div class="flex items-center gap-2 text-center lg:text-left">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider theme-btn-accent shadow-sm">
+      <div class="flex items-center justify-center gap-1.5 text-center lg:text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider theme-btn-accent shadow-sm">
           <i class="fa-solid fa-palette"></i> ¡Cambia el estilo aquí!
         </span>
         <!-- Flecha horizontal en desktop -->
@@ -265,7 +280,7 @@
           <i class="fa-solid fa-arrow-right-long"></i>
         </span>
         <!-- Flecha vertical en móvil -->
-        <span class="inline-flex lg:hidden items-center theme-accent-text text-base arrow-bounce-y" aria-hidden="true">
+        <span class="inline-flex lg:hidden items-center theme-accent-text text-sm arrow-bounce-y" aria-hidden="true">
           <i class="fa-solid fa-arrow-down-long"></i>
         </span>
         <span class="hidden sm:inline text-xs font-medium theme-muted-text">
@@ -273,26 +288,26 @@
         </span>
       </div>
 
-      <!-- Botones de los 5 temas -->
-      <div id="themeSelector" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar w-full lg:w-auto pb-1 lg:pb-0">
-        <button data-theme-target="moderno" class="theme-pill active shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#0d172e] text-slate-100 cursor-pointer">
-          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 border border-white/40"></span>
+      <!-- Botones de los 5 temas (envueltos limpiamente en móvil sin recortes) -->
+      <div id="themeSelector" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 w-full lg:w-auto">
+        <button data-theme-target="moderno" class="theme-pill active flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#0d172e] text-slate-100 cursor-pointer">
+          <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 border border-white/40 shrink-0"></span>
           Moderno
         </button>
-        <button data-theme-target="rustico" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#f6efe6] text-[#3b2618] cursor-pointer">
-          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-orange-700 to-amber-500 border border-black/15"></span>
+        <button data-theme-target="rustico" class="theme-pill flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#f6efe6] text-[#3b2618] cursor-pointer">
+          <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-tr from-orange-700 to-amber-500 border border-black/15 shrink-0"></span>
           Rústico
         </button>
-        <button data-theme-target="fresco" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#ffffff] text-[#143326] cursor-pointer">
-          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-green-600 to-emerald-300 border border-black/10"></span>
+        <button data-theme-target="fresco" class="theme-pill flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#ffffff] text-[#143326] cursor-pointer">
+          <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-tr from-green-600 to-emerald-300 border border-black/10 shrink-0"></span>
           Fresco
         </button>
-        <button data-theme-target="elegante" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#151412] text-[#faf5e8] cursor-pointer">
-          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-yellow-600 to-amber-200 border border-white/30"></span>
+        <button data-theme-target="elegante" class="theme-pill flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#151412] text-[#faf5e8] cursor-pointer">
+          <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-tr from-yellow-600 to-amber-200 border border-white/30 shrink-0"></span>
           Elegante
         </button>
-        <button data-theme-target="vibrante" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#fff8e7] text-[#1f1710] cursor-pointer">
-          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-red-600 to-yellow-400 border border-black/15"></span>
+        <button data-theme-target="vibrante" class="theme-pill flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#fff8e7] text-[#1f1710] cursor-pointer">
+          <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-tr from-red-600 to-yellow-400 border border-black/15 shrink-0"></span>
           Vibrante
         </button>
       </div>
@@ -324,40 +339,42 @@
 
   <!-- ENCABEZADO / HERO -->
   <header class="theme-header relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center relative z-10">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-5 theme-surface theme-accent-text">
-        <i class="fa-solid fa-utensils"></i> Plantilla Gastronómica · Estilo: <span id="currentThemeName">Moderno</span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-12 text-center relative z-10">
+      <span class="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide uppercase mb-3.5 theme-surface theme-accent-text text-center max-w-full">
+        <i class="fa-solid fa-utensils"></i>
+        <span>Plantilla Gastronómica · Estilo:</span>
+        <span id="currentThemeName" class="whitespace-nowrap">Moderno / Oscuro</span>
       </span>
-      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4">
+      <h1 class="font-display hero-title font-bold tracking-tight mb-2.5 sm:mb-4">
         Sabores <span class="theme-accent-text">Artesanales</span>
       </h1>
-      <p class="max-w-2xl mx-auto theme-muted-text text-sm sm:text-base leading-relaxed">
+      <p class="max-w-2xl mx-auto theme-muted-text text-xs sm:text-base leading-relaxed">
         Explora nuestro menú de muestra con hamburguesas gourmet, postres irresistibles y bebidas refrescantes. Cambia el tema arriba y mira cómo se transforma tu marca al instante.
       </p>
     </div>
   </header>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-10">
 
-    <!-- BARRA DE CATEGORÍAS FILTRABLES -->
-    <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8" id="categoryBar">
-      <button data-cat="todos" class="cat-btn active shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-accent shadow-md">
-        <i class="fa-solid fa-border-all mr-1.5"></i> Todos
+    <!-- BARRA DE CATEGORÍAS FILTRABLES (sin corte lateral en móvil) -->
+    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-6 sm:mb-8" id="categoryBar">
+      <button data-cat="todos" class="cat-btn active px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-accent shadow-md">
+        <i class="fa-solid fa-border-all mr-1"></i> Todos
       </button>
-      <button data-cat="platos" class="cat-btn shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-outline">
-        <i class="fa-solid fa-burger mr-1.5"></i> Platos Fuertes
+      <button data-cat="platos" class="cat-btn px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-outline">
+        <i class="fa-solid fa-burger mr-1"></i> Platos Fuertes
       </button>
-      <button data-cat="postres" class="cat-btn shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-outline">
-        <i class="fa-solid fa-cake-candles mr-1.5"></i> Postres
+      <button data-cat="postres" class="cat-btn px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-outline">
+        <i class="fa-solid fa-cake-candles mr-1"></i> Postres
       </button>
-      <button data-cat="bebidas" class="cat-btn shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-outline">
-        <i class="fa-solid fa-mug-hot mr-1.5"></i> Bebidas
+      <button data-cat="bebidas" class="cat-btn px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-outline">
+        <i class="fa-solid fa-mug-hot mr-1"></i> Bebidas
       </button>
     </div>
 
     <!-- GRILLA DE PRODUCTOS -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
       <!-- Las tarjetas se generan dinámicamente con JavaScript -->
     </div>
 
