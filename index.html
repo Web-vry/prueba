@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="moderno">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabores Demo | Catálogo Gastronómico de Demostración</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Playfair Display, Merriweather, Poppins, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* =========================================
+       VARIABLES CSS POR TEMA (5 ESTILOS)
+       ========================================= */
+    :root,
+    [data-theme="moderno"] {
+      --bg-body: #070d1b;
+      --bg-header: linear-gradient(180deg, #0d172e 0%, #070d1b 100%);
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-surface: rgba(30, 41, 59, 0.75);
+      --bg-banner: #06b6d4;
+      --text-banner: #041016;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-text: #041016;
+      --border-color: rgba(56, 189, 248, 0.25);
+      --card-radius: 1.5rem;
+      --btn-radius: 9999px;
+      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+      --card-blur: blur(12px);
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    [data-theme="rustico"] {
+      --bg-body: #f6efe6;
+      --bg-header: linear-gradient(180deg, #ede0d0 0%, #f6efe6 100%);
+      --bg-card: #fffaf3;
+      --bg-surface: #e9d9c6;
+      --bg-banner: #9a3412;
+      --text-banner: #fff7ed;
+      --text-main: #3b2618;
+      --text-muted: #785a46;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-text: #fff7ed;
+      --border-color: rgba(120, 90, 70, 0.25);
+      --card-radius: 1rem;
+      --btn-radius: 0.75rem;
+      --card-shadow: 0 10px 24px -8px rgba(59, 38, 24, 0.14);
+      --card-blur: none;
+      --font-body: 'Merriweather', serif;
+      --font-display: 'Playfair Display', serif;
+    }
+
+    [data-theme="fresco"] {
+      --bg-body: #f2f9f5;
+      --bg-header: linear-gradient(180deg, #e1f3e8 0%, #f2f9f5 100%);
+      --bg-card: #ffffff;
+      --bg-surface: #e2f1e8;
+      --bg-banner: #15803d;
+      --text-banner: #f0fdf4;
+      --text-main: #143326;
+      --text-muted: #4b6b5c;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --accent-text: #ffffff;
+      --border-color: rgba(22, 163, 74, 0.22);
+      --card-radius: 1.75rem;
+      --btn-radius: 9999px;
+      --card-shadow: 0 12px 28px -10px rgba(21, 128, 61, 0.12);
+      --card-blur: none;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    [data-theme="elegante"] {
+      --bg-body: #0c0c0e;
+      --bg-header: linear-gradient(180deg, #161513 0%, #0c0c0e 100%);
+      --bg-card: #151412;
+      --bg-surface: #201e1a;
+      --bg-banner: #d4af37;
+      --text-banner: #0c0c0e;
+      --text-main: #faf5e8;
+      --text-muted: #a89f8d;
+      --accent: #d4af37;
+      --accent-hover: #e5c65c;
+      --accent-text: #0c0c0e;
+      --border-color: rgba(212, 175, 55, 0.35);
+      --card-radius: 0.5rem;
+      --btn-radius: 0.25rem;
+      --card-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.85);
+      --card-blur: none;
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Playfair Display', serif;
+    }
+
+    [data-theme="vibrante"] {
+      --bg-body: #fff8e7;
+      --bg-header: linear-gradient(180deg, #ffedd5 0%, #fff8e7 100%);
+      --bg-card: #ffffff;
+      --bg-surface: #fef08a;
+      --bg-banner: #dc2626;
+      --text-banner: #ffffff;
+      --text-main: #1f1710;
+      --text-muted: #5c4b3a;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --accent-text: #ffffff;
+      --border-color: rgba(220, 38, 38, 0.28);
+      --card-radius: 1.5rem;
+      --btn-radius: 1rem;
+      --card-shadow: 6px 6px 0px rgba(220, 38, 38, 0.18);
+      --card-blur: none;
+      --font-body: 'Poppins', sans-serif;
+      --font-display: 'Poppins', sans-serif;
+    }
+
+    /* =========================================
+       APLICACIÓN GLOBAL DE VARIABLES
+       ========================================= */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .theme-banner {
+      background-color: var(--bg-banner);
+      color: var(--text-banner);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .theme-header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      backdrop-filter: var(--card-blur);
+      transition: all 0.35s ease;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: var(--card-blur);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .theme-accent-text {
+      color: var(--accent);
+    }
+
+    .theme-muted-text {
+      color: var(--text-muted);
+    }
+
+    .theme-btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-radius: var(--btn-radius);
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .theme-btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--btn-radius);
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Botón de tema activo */
+    .theme-pill {
+      transition: all 0.25s ease;
+      border: 2px solid transparent;
+    }
+    .theme-pill.active {
+      border-color: var(--accent);
+      transform: scale(1.04);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    /* Ocultar scrollbar en móvil */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Flecha animada llamativa */
+    @keyframes bounceRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    .arrow-bounce-x {
+      animation: bounceRight 1.1s infinite ease-in-out;
+    }
+    .arrow-bounce-y {
+      animation: bounceDown 1.1s infinite ease-in-out;
+    }
+
+    /* Animación de entrada del modal */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BANNER SUPERIOR FIJO -->
+  <div class="theme-banner sticky top-0 z-40 w-full px-4 py-2 text-center text-xs sm:text-sm font-bold shadow-md">
+    <i class="fa-solid fa-circle-info mr-1.5"></i>
+    Este sitio web es solo una demostración — No es una tienda real ni se realizan ventas.
+  </div>
+
+  <!-- BARRA DESTACADA: SELECTOR DE TEMAS CON FLECHA ANIMADA -->
+  <section aria-label="Selector de temas" class="relative z-30 border-b border-[var(--border-color)] theme-surface">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+      
+      <!-- Indicador llamativo con flecha -->
+      <div class="flex items-center gap-2 text-center lg:text-left">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider theme-btn-accent shadow-sm">
+          <i class="fa-solid fa-palette"></i> ¡Cambia el estilo aquí!
+        </span>
+        <!-- Flecha horizontal en desktop -->
+        <span class="hidden lg:inline-flex items-center theme-accent-text text-lg arrow-bounce-x" aria-hidden="true">
+          <i class="fa-solid fa-arrow-right-long"></i>
+        </span>
+        <!-- Flecha vertical en móvil -->
+        <span class="inline-flex lg:hidden items-center theme-accent-text text-base arrow-bounce-y" aria-hidden="true">
+          <i class="fa-solid fa-arrow-down-long"></i>
+        </span>
+        <span class="hidden sm:inline text-xs font-medium theme-muted-text">
+          Elige un tema para ver el cambio al instante
+        </span>
+      </div>
+
+      <!-- Botones de los 5 temas -->
+      <div id="themeSelector" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar w-full lg:w-auto pb-1 lg:pb-0">
+        <button data-theme-target="moderno" class="theme-pill active shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#0d172e] text-slate-100 cursor-pointer">
+          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 border border-white/40"></span>
+          Moderno
+        </button>
+        <button data-theme-target="rustico" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#f6efe6] text-[#3b2618] cursor-pointer">
+          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-orange-700 to-amber-500 border border-black/15"></span>
+          Rústico
+        </button>
+        <button data-theme-target="fresco" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#ffffff] text-[#143326] cursor-pointer">
+          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-green-600 to-emerald-300 border border-black/10"></span>
+          Fresco
+        </button>
+        <button data-theme-target="elegante" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#151412] text-[#faf5e8] cursor-pointer">
+          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-yellow-600 to-amber-200 border border-white/30"></span>
+          Elegante
+        </button>
+        <button data-theme-target="vibrante" class="theme-pill shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-[#fff8e7] text-[#1f1710] cursor-pointer">
+          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-red-600 to-yellow-400 border border-black/15"></span>
+          Vibrante
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AVISO MODAL INICIAL -->
+  <div id="demoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity duration-300">
+    <div class="modal-animate w-full max-w-md theme-card p-6 sm:p-8 text-center relative overflow-hidden">
+      <div class="relative z-10">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center text-3xl theme-surface theme-accent-text">
+          <i class="fa-solid fa-store-slash"></i>
+        </div>
+        <h2 class="font-display text-2xl font-bold mb-3">Sitio de Demostración</h2>
+        <p class="theme-muted-text text-sm sm:text-base leading-relaxed mb-4">
+          Este sitio web es solo una demostración. No es una tienda real ni se realizan ventas.
+        </p>
+        <p class="text-xs font-semibold theme-accent-text mb-6">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>
+          ¡Tip! Usa la barra superior para probar 5 estilos de diseño diferentes.
+        </p>
+        <button id="closeModalBtn" class="w-full py-3.5 px-6 font-bold text-base shadow-lg cursor-pointer theme-btn-accent">
+          Entendido, ver catálogo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO / HERO -->
+  <header class="theme-header relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center relative z-10">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-5 theme-surface theme-accent-text">
+        <i class="fa-solid fa-utensils"></i> Plantilla Gastronómica · Estilo: <span id="currentThemeName">Moderno</span>
+      </span>
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4">
+        Sabores <span class="theme-accent-text">Artesanales</span>
+      </h1>
+      <p class="max-w-2xl mx-auto theme-muted-text text-sm sm:text-base leading-relaxed">
+        Explora nuestro menú de muestra con hamburguesas gourmet, postres irresistibles y bebidas refrescantes. Cambia el tema arriba y mira cómo se transforma tu marca al instante.
+      </p>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- BARRA DE CATEGORÍAS FILTRABLES -->
+    <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8" id="categoryBar">
+      <button data-cat="todos" class="cat-btn active shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-accent shadow-md">
+        <i class="fa-solid fa-border-all mr-1.5"></i> Todos
+      </button>
+      <button data-cat="platos" class="cat-btn shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-outline">
+        <i class="fa-solid fa-burger mr-1.5"></i> Platos Fuertes
+      </button>
+      <button data-cat="postres" class="cat-btn shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-outline">
+        <i class="fa-solid fa-cake-candles mr-1.5"></i> Postres
+      </button>
+      <button data-cat="bebidas" class="cat-btn shrink-0 px-5 py-2.5 text-sm font-semibold cursor-pointer theme-btn-outline">
+        <i class="fa-solid fa-mug-hot mr-1.5"></i> Bebidas
+      </button>
+    </div>
+
+    <!-- GRILLA DE PRODUCTOS -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Las tarjetas se generan dinámicamente con JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- SECCIÓN DE CONTACTO / COTIZACIÓN -->
+  <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 pb-16 pt-6">
+    <div class="theme-card p-6 sm:p-10 text-center">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 theme-surface theme-accent-text">
+        Solo para cotizaciones
+      </span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-3">
+        ¿Te gustó alguno de estos estilos para tu negocio?
+      </h2>
+      <p class="theme-muted-text text-sm sm:text-base max-w-xl mx-auto mb-7">
+        Este menú es solo una demostración visual. Si deseas cotizar un catálogo digital personalizado con tu logo, colores y precios, escríbeme directamente por WhatsApp.
+      </p>
+      <a id="waQuoteLink"
+         href="https://wa.me/584243731330?text=Hola%2C%20vi%20tu%20cat%C3%A1logo%20de%20demostraci%C3%B3n%20(tema%20Moderno)%20y%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20similar."
+         target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-base shadow-lg shadow-emerald-500/25 transition-all">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        Cotizar web similar por WhatsApp (+58-424-3731330)
+      </a>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-[var(--border-color)] py-6 text-center text-xs theme-muted-text px-4">
+    <p>© 2026 Sabores Demo — Sitio web exclusivamente de demostración. Precios y productos ficticios.</p>
+  </footer>
+
+  <!-- LÓGICA DE LA APLICACIÓN -->
+  <script>
+    // Nombres amigables de los 5 temas
+    const nombresTemas = {
+      moderno: "Moderno / Oscuro",
+      rustico: "Cálido / Rústico",
+      fresco: "Fresco / Natural",
+      elegante: "Elegante / Lujo",
+      vibrante: "Vibrante / Urbano"
+    };
+
+    // Productos de demostración (100% en español)
+    const productos = [
+      {
+        id: 1,
+        categoria: "platos",
+        nombre: "Hamburguesa Clásica Smash",
+        precio: "9.50",
+        descripcion: "Doble carne smash jugosa, queso cheddar fundido, cebolla caramelizada, pepinillos y salsa de la casa en pan brioche tostado.",
+        icono: "fa-burger",
+        etiqueta: "Más pedido",
+        imagen: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        categoria: "platos",
+        nombre: "Pizza Artesanal Margarita",
+        precio: "12.00",
+        descripcion: "Masa madre fermentada por 48 horas, salsa de tomates italianos, mozzarella fresca, albahaca y aceite de oliva extra virgen.",
+        icono: "fa-pizza-slice",
+        etiqueta: "Artesanal",
+        imagen: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        categoria: "platos",
+        nombre: "Pollo Crispy con Papas",
+        precio: "10.50",
+        descripcion: "Crujientes tiras de pechuga marinadas en especias secretas, acompañadas de papas rústicas doradas y dip de miel mostaza.",
+        icono: "fa-drumstick-bite",
+        etiqueta: "Combo",
+        imagen: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        categoria: "postres",
+        nombre: "Torta Tres Leches Gourmet",
+        precio: "5.00",
+        descripcion: "Bizcocho esponjoso bañado en mezcla tradicional de tres leches, coronado con merengue suave flameado y canela.",
+        icono: "fa-cake-candles",
+        etiqueta: "Favorito",
+        imagen: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        categoria: "postres",
+        nombre: "Brownie Tibio con Helado",
+        precio: "6.50",
+        descripcion: "Brownie intenso de chocolate oscuro 70% con nueces tostadas, servido tibio junto a una bola cremosa de vainilla.",
+        icono: "fa-cookie-bite",
+        etiqueta: "Dulce",
+        imagen: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        categoria: "postres",
+        nombre: "Cheesecake de Frutos Rojos",
+        precio: "6.00",
+        descripcion: "Base crujiente de galleta, relleno cremoso de queso mascarpone y cubierta artesanal de fresas, moras y frambuesas.",
+        icono: "fa-ice-cream",
+        etiqueta: "Nuevo",
+        imagen: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 7,
+        categoria: "bebidas",
+        nombre: "Limonada de Hierbabuena",
+        precio: "3.50",
+        descripcion: "Refrescante limonada natural frappé con hojas frescas de hierbabuena, toque justo de dulzor y hielo granizado.",
+        icono: "fa-martini-glass-citrus",
+        etiqueta: "Refrescante",
+        imagen: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 8,
+        categoria: "bebidas",
+        nombre: "Café Latte Helado",
+        precio: "4.00",
+        descripcion: "Doble shot de espresso de especialidad, leche cremosa fría y hielo cristalino. Opción con vainilla o caramelo.",
+        icono: "fa-mug-hot",
+        etiqueta: "Especialidad",
+        imagen: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 9,
+        categoria: "bebidas",
+        nombre: "Batido Cremoso de Fresa",
+        precio: "4.50",
+        descripcion: "Preparado con fresas naturales, helado artesanal de vainilla y crema batida ligera para un final dulce y fresco.",
+        icono: "fa-glass-water",
+        etiqueta: "Clásico",
+        imagen: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const etiquetasCat = {
+      platos: "Plato Fuerte",
+      postres: "Postre",
+      bebidas: "Bebida"
+    };
+
+    const grid = document.getElementById("productGrid");
+    const catBtns = document.querySelectorAll(".cat-btn");
+    const themeBtns = document.querySelectorAll("[data-theme-target]");
+    const currentThemeNameEl = document.getElementById("currentThemeName");
+    const waQuoteLink = document.getElementById("waQuoteLink");
+
+    // Cambiar el tema visual de toda la página
+    function aplicarTema(tema) {
+      document.documentElement.setAttribute("data-theme", tema);
+      const nombreLegible = nombresTemas[tema] || tema;
+      if (currentThemeNameEl) currentThemeNameEl.textContent = nombreLegible;
+
+      themeBtns.forEach(btn => {
+        if (btn.dataset.themeTarget === tema) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+
+      // Actualizar enlace de WhatsApp con el tema que le gustó al cliente
+      const textoWa = `Hola, vi tu catálogo de demostración con el estilo "${nombreLegible}" y quiero cotizar una página web similar para mi negocio.`;
+      waQuoteLink.href = `https://wa.me/584243731330?text=${encodeURIComponent(textoWa)}`;
+    }
+
+    themeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        aplicarTema(btn.dataset.themeTarget);
+      });
+    });
+
+    // Renderizar tarjetas según la categoría seleccionada
+    function renderProductos(filtro = "todos") {
+      try {
+        grid.innerHTML = "";
+        const lista = filtro === "todos"
+          ? productos
+          : productos.filter(p => p.categoria === filtro);
+
+        lista.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "theme-card group flex flex-col overflow-hidden";
+
+          card.innerHTML = `
+            <div class="relative h-52 w-full overflow-hidden theme-surface">
+              <img src="${item.imagen}"
+                   alt="${item.nombre}"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden absolute inset-0 flex items-center justify-center theme-accent-text text-6xl">
+                <i class="fa-solid ${item.icono}"></i>
+              </div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm theme-btn-accent">
+                ${item.etiqueta}
+              </span>
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-semibold theme-surface">
+                ${etiquetasCat[item.categoria]}
+              </span>
+            </div>
+
+            <div class="flex flex-col flex-1 p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <h3 class="font-display text-lg font-bold leading-snug">${item.nombre}</h3>
+                <span class="shrink-0 text-lg font-extrabold theme-accent-text">$${item.precio}</span>
+              </div>
+              <p class="theme-muted-text text-sm leading-relaxed flex-1 mb-5">
+                ${item.descripcion}
+              </p>
+              <div class="pt-4 border-t border-[var(--border-color)] flex items-center justify-between text-xs theme-muted-text">
+                <span class="inline-flex items-center gap-1.5">
+                  <i class="fa-solid ${item.icono} theme-accent-text"></i> Precio referencial USD
+                </span>
+                <span class="px-2.5 py-1 rounded-lg theme-surface font-semibold">
+                  Solo muestra
+                </span>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        console.error("Error al renderizar el catálogo:", error);
+      }
+    }
+
+    // Eventos de filtrado por categoría
+    catBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        catBtns.forEach(b => {
+          b.classList.remove("active", "theme-btn-accent", "shadow-md");
+          b.classList.add("theme-btn-outline");
+        });
+        btn.classList.remove("theme-btn-outline");
+        btn.classList.add("active", "theme-btn-accent", "shadow-md");
+        renderProductos(btn.dataset.cat);
+      });
+    });
+
+    // Cerrar el aviso modal inicial
+    const demoModal = document.getElementById("demoModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    closeModalBtn.addEventListener("click", () => {
+      demoModal.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        demoModal.style.display = "none";
+      }, 300);
+    });
+
+    // Inicializar al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      renderProductos("todos");
+      aplicarTema("moderno");
+    });
+  </script>
+</body>
+</html>
