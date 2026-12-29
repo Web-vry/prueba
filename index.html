@@ -4,24 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sabores Demo | Catálogo Gastronómico de Demostración</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter, Playfair Display, Merriweather, Poppins, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome para íconos -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    /* =========================================
-       VARIABLES CSS POR TEMA (5 ESTILOS)
-       ========================================= */
     :root,
     [data-theme="moderno"] {
       --bg-body: #070d1b;
-      --bg-header: linear-gradient(180deg, #0d172e 0%, #070d1b 100%);
-      --bg-card: rgba(15, 23, 42, 0.78);
-      --bg-surface: rgba(30, 41, 59, 0.75);
+      --bg-header: linear-gradient(180deg, rgba(13, 23, 46, 0.92) 0%, rgba(7, 13, 27, 0.78) 100%);
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-surface: rgba(30, 41, 59, 0.68);
       --bg-banner: #06b6d4;
       --text-banner: #041016;
       --text-main: #f1f5f9;
@@ -29,20 +23,21 @@
       --accent: #22d3ee;
       --accent-hover: #67e8f9;
       --accent-text: #041016;
-      --border-color: rgba(56, 189, 248, 0.25);
+      --accent-glow: rgba(34, 211, 238, 0.35);
+      --border-color: rgba(56, 189, 248, 0.28);
       --card-radius: 1.5rem;
       --btn-radius: 9999px;
-      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
-      --card-blur: blur(12px);
+      --card-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.68);
+      --card-blur: blur(16px);
       --font-body: 'Inter', sans-serif;
       --font-display: 'Plus Jakarta Sans', sans-serif;
     }
 
     [data-theme="rustico"] {
       --bg-body: #f6efe6;
-      --bg-header: linear-gradient(180deg, #ede0d0 0%, #f6efe6 100%);
-      --bg-card: #fffaf3;
-      --bg-surface: #e9d9c6;
+      --bg-header: linear-gradient(180deg, rgba(237, 224, 208, 0.94) 0%, rgba(246, 239, 230, 0.85) 100%);
+      --bg-card: rgba(255, 250, 243, 0.92);
+      --bg-surface: rgba(233, 217, 198, 0.85);
       --bg-banner: #9a3412;
       --text-banner: #fff7ed;
       --text-main: #3b2618;
@@ -50,20 +45,21 @@
       --accent: #c2410c;
       --accent-hover: #9a3412;
       --accent-text: #fff7ed;
+      --accent-glow: rgba(194, 65, 12, 0.25);
       --border-color: rgba(120, 90, 70, 0.25);
       --card-radius: 1rem;
       --btn-radius: 0.75rem;
-      --card-shadow: 0 10px 24px -8px rgba(59, 38, 24, 0.14);
-      --card-blur: none;
+      --card-shadow: 0 14px 32px -10px rgba(59, 38, 24, 0.16);
+      --card-blur: blur(8px);
       --font-body: 'Merriweather', serif;
       --font-display: 'Playfair Display', serif;
     }
 
     [data-theme="fresco"] {
       --bg-body: #f2f9f5;
-      --bg-header: linear-gradient(180deg, #e1f3e8 0%, #f2f9f5 100%);
-      --bg-card: #ffffff;
-      --bg-surface: #e2f1e8;
+      --bg-header: linear-gradient(180deg, rgba(225, 243, 232, 0.94) 0%, rgba(242, 249, 245, 0.85) 100%);
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-surface: rgba(226, 241, 232, 0.85);
       --bg-banner: #15803d;
       --text-banner: #f0fdf4;
       --text-main: #143326;
@@ -71,20 +67,21 @@
       --accent: #16a34a;
       --accent-hover: #15803d;
       --accent-text: #ffffff;
+      --accent-glow: rgba(22, 163, 74, 0.26);
       --border-color: rgba(22, 163, 74, 0.22);
       --card-radius: 1.75rem;
       --btn-radius: 9999px;
-      --card-shadow: 0 12px 28px -10px rgba(21, 128, 61, 0.12);
-      --card-blur: none;
+      --card-shadow: 0 16px 34px -12px rgba(21, 128, 61, 0.16);
+      --card-blur: blur(10px);
       --font-body: 'Plus Jakarta Sans', sans-serif;
       --font-display: 'Plus Jakarta Sans', sans-serif;
     }
 
     [data-theme="elegante"] {
       --bg-body: #0c0c0e;
-      --bg-header: linear-gradient(180deg, #161513 0%, #0c0c0e 100%);
-      --bg-card: #151412;
-      --bg-surface: #201e1a;
+      --bg-header: linear-gradient(180deg, rgba(22, 21, 19, 0.94) 0%, rgba(12, 12, 14, 0.85) 100%);
+      --bg-card: rgba(21, 20, 18, 0.86);
+      --bg-surface: rgba(32, 30, 26, 0.84);
       --bg-banner: #d4af37;
       --text-banner: #0c0c0e;
       --text-main: #faf5e8;
@@ -92,20 +89,21 @@
       --accent: #d4af37;
       --accent-hover: #e5c65c;
       --accent-text: #0c0c0e;
-      --border-color: rgba(212, 175, 55, 0.35);
+      --accent-glow: rgba(212, 175, 55, 0.32);
+      --border-color: rgba(212, 175, 55, 0.38);
       --card-radius: 0.5rem;
       --btn-radius: 0.25rem;
-      --card-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.85);
-      --card-blur: none;
+      --card-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.88);
+      --card-blur: blur(14px);
       --font-body: 'Inter', sans-serif;
       --font-display: 'Playfair Display', serif;
     }
 
     [data-theme="vibrante"] {
       --bg-body: #fff8e7;
-      --bg-header: linear-gradient(180deg, #ffedd5 0%, #fff8e7 100%);
-      --bg-card: #ffffff;
-      --bg-surface: #fef08a;
+      --bg-header: linear-gradient(180deg, rgba(255, 237, 213, 0.94) 0%, rgba(255, 248, 231, 0.85) 100%);
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-surface: rgba(254, 240, 138, 0.88);
       --bg-banner: #dc2626;
       --text-banner: #ffffff;
       --text-main: #1f1710;
@@ -113,20 +111,22 @@
       --accent: #dc2626;
       --accent-hover: #b91c1c;
       --accent-text: #ffffff;
+      --accent-glow: rgba(220, 38, 38, 0.28);
       --border-color: rgba(220, 38, 38, 0.28);
       --card-radius: 1.5rem;
       --btn-radius: 1rem;
-      --card-shadow: 6px 6px 0px rgba(220, 38, 38, 0.18);
-      --card-blur: none;
+      --card-shadow: 8px 8px 0px rgba(220, 38, 38, 0.2);
+      --card-blur: blur(6px);
       --font-body: 'Poppins', sans-serif;
       --font-display: 'Poppins', sans-serif;
     }
 
-    /* =========================================
-       APLICACIÓN GLOBAL DE VARIABLES
-       ========================================= */
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     html, body {
@@ -138,7 +138,86 @@
       font-family: var(--font-body);
       background-color: var(--bg-body);
       color: var(--text-main);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      background: var(--accent);
+      filter: blur(110px);
+      opacity: 0.14;
+      transition: background 0.6s ease, opacity 0.6s ease;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -80px;
+      animation: floatOrb1 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      bottom: 8%;
+      right: -120px;
+      animation: floatOrb2 18s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      top: 42%;
+      left: 38%;
+      opacity: 0.08;
+      animation: floatOrb3 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(70px, 60px) scale(1.18); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, -65px) scale(1.15); }
+    }
+
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(55px, -45px) scale(1.22); }
+    }
+
+    #themeFlash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+      transition: opacity 0.45s ease;
+    }
+
+    #themeFlash.active {
+      opacity: 1;
+      animation: flashOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes flashOut {
+      0% { opacity: 0.85; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.35); }
     }
 
     .font-display {
@@ -148,13 +227,33 @@
     .theme-banner {
       background-color: var(--bg-banner);
       color: var(--text-banner);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: bannerShimmer 5s infinite ease-in-out;
+    }
+
+    @keyframes bannerShimmer {
+      0%, 70% { left: -60%; }
+      100% { left: 130%; }
     }
 
     .theme-header {
       background: var(--bg-header);
       border-bottom: 1px solid var(--border-color);
-      transition: background 0.35s ease, border-color 0.35s ease;
+      backdrop-filter: blur(10px);
+      transition: background 0.45s ease, border-color 0.45s ease;
     }
 
     .theme-surface {
@@ -162,7 +261,7 @@
       border: 1px solid var(--border-color);
       color: var(--text-main);
       backdrop-filter: var(--card-blur);
-      transition: all 0.35s ease;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .theme-card {
@@ -171,31 +270,95 @@
       border-radius: var(--card-radius);
       box-shadow: var(--card-shadow);
       backdrop-filter: var(--card-blur);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.4s ease;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
-    .theme-card:hover {
-      transform: translateY(-6px);
+    .product-card {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--accent-glow), transparent 45%);
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+
+    .product-card:hover::before {
+      opacity: 0.7;
+    }
+
+    .product-card:hover {
       border-color: var(--accent);
+      box-shadow: 0 26px 50px -16px rgba(0, 0, 0, 0.5), 0 0 26px -6px var(--accent-glow);
+    }
+
+    .card-img-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: skewX(-25deg);
+      pointer-events: none;
+      transition: none;
+    }
+
+    .product-card:hover .card-img-wrap::after {
+      animation: imgShine 0.85s ease forwards;
+    }
+
+    @keyframes imgShine {
+      0% { left: -100%; }
+      100% { left: 150%; }
     }
 
     .theme-accent-text {
       color: var(--accent);
+      transition: color 0.4s ease;
     }
 
     .theme-muted-text {
       color: var(--text-muted);
+      transition: color 0.4s ease;
     }
 
     .theme-btn-accent {
       background-color: var(--accent);
       color: var(--accent-text);
       border-radius: var(--btn-radius);
-      transition: all 0.25s ease;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
     }
 
     .theme-btn-accent:hover {
       background-color: var(--accent-hover);
+      box-shadow: 0 8px 24px -4px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .theme-btn-accent:active {
+      transform: scale(0.96);
     }
 
     .theme-btn-outline {
@@ -203,43 +366,90 @@
       color: var(--text-main);
       border: 1px solid var(--border-color);
       border-radius: var(--btn-radius);
-      transition: all 0.25s ease;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .theme-btn-outline:hover {
       border-color: var(--accent);
       color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
     }
 
-    /* Botón de tema activo */
-    .theme-pill {
-      transition: all 0.25s ease;
-      border: 2px solid transparent;
+    .theme-btn-outline:active {
+      transform: scale(0.96);
     }
+
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: btnShimmer 3.8s infinite ease-in-out;
+    }
+
+    @keyframes btnShimmer {
+      0%, 60% { left: -80%; }
+      100% { left: 150%; }
+    }
+
+    .theme-pill {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .theme-pill:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
     .theme-pill.active {
       border-color: var(--accent);
-      transform: scale(1.03);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent), 0 6px 18px -4px var(--accent-glow);
     }
 
-    /* Título fluido para móvil y escritorio */
     .hero-title {
       font-size: clamp(1.75rem, 7vw, 3rem);
       line-height: 1.15;
     }
 
-    /* Ocultar scrollbar en móvil */
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-delay-1 { animation-delay: 0.1s; }
+    .hero-delay-2 { animation-delay: 0.22s; }
+    .hero-delay-3 { animation-delay: 0.34s; }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Flecha animada llamativa */
     @keyframes bounceRight {
       0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(6px); }
+      50% { transform: translateX(7px); }
     }
     @keyframes bounceDown {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
+      50% { transform: translateY(6px); }
     }
     .arrow-bounce-x {
       animation: bounceRight 1.1s infinite ease-in-out;
@@ -248,38 +458,67 @@
       animation: bounceDown 1.1s infinite ease-in-out;
     }
 
-    /* Animación de entrada del modal */
     @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: scale(0.92) translateY(18px); filter: blur(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
     }
     .modal-animate {
-      animation: modalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: modalFadeIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .wa-pulse {
+      animation: waPulseGlow 2.8s infinite ease-in-out;
+    }
+
+    @keyframes waPulseGlow {
+      0%, 100% { box-shadow: 0 10px 26px -6px rgba(16, 185, 129, 0.35), 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 16px 34px -6px rgba(16, 185, 129, 0.55), 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+
+    .price-badge {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.3s ease;
+    }
+
+    .product-card:hover .price-badge {
+      transform: scale(1.1);
+      text-shadow: 0 0 14px var(--accent-glow);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- BANNER SUPERIOR FIJO -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <div id="themeFlash" aria-hidden="true"></div>
+
   <div class="theme-banner sticky top-0 z-40 w-full px-3 py-1.5 text-center text-[11px] sm:text-xs font-bold leading-snug shadow-md">
     <i class="fa-solid fa-circle-info mr-1"></i>
     Este sitio web es solo una demostración — No es una tienda real ni se realizan ventas.
   </div>
 
-  <!-- BARRA DESTACADA: SELECTOR DE TEMAS CON FLECHA ANIMADA -->
   <section aria-label="Selector de temas" class="relative z-30 border-b border-[var(--border-color)] theme-surface">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
-      
-      <!-- Indicador llamativo con flecha -->
       <div class="flex items-center justify-center gap-1.5 text-center lg:text-left">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider theme-btn-accent shadow-sm">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider theme-btn-accent shadow-sm shimmer-btn">
           <i class="fa-solid fa-palette"></i> ¡Cambia el estilo aquí!
         </span>
-        <!-- Flecha horizontal en desktop -->
         <span class="hidden lg:inline-flex items-center theme-accent-text text-lg arrow-bounce-x" aria-hidden="true">
           <i class="fa-solid fa-arrow-right-long"></i>
         </span>
-        <!-- Flecha vertical en móvil -->
         <span class="inline-flex lg:hidden items-center theme-accent-text text-sm arrow-bounce-y" aria-hidden="true">
           <i class="fa-solid fa-arrow-down-long"></i>
         </span>
@@ -288,7 +527,6 @@
         </span>
       </div>
 
-      <!-- Botones de los 5 temas (envueltos limpiamente en móvil sin recortes) -->
       <div id="themeSelector" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 w-full lg:w-auto">
         <button data-theme-target="moderno" class="theme-pill active flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#0d172e] text-slate-100 cursor-pointer">
           <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 border border-white/40 shrink-0"></span>
@@ -311,15 +549,13 @@
           Vibrante
         </button>
       </div>
-
     </div>
   </section>
 
-  <!-- AVISO MODAL INICIAL -->
-  <div id="demoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity duration-300">
+  <div id="demoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 transition-opacity duration-300">
     <div class="modal-animate w-full max-w-md theme-card p-6 sm:p-8 text-center relative overflow-hidden">
       <div class="relative z-10">
-        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center text-3xl theme-surface theme-accent-text">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center text-3xl theme-surface theme-accent-text shadow-inner">
           <i class="fa-solid fa-store-slash"></i>
         </div>
         <h2 class="font-display text-2xl font-bold mb-3">Sitio de Demostración</h2>
@@ -330,34 +566,30 @@
           <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>
           ¡Tip! Usa la barra superior para probar 5 estilos de diseño diferentes.
         </p>
-        <button id="closeModalBtn" class="w-full py-3.5 px-6 font-bold text-base shadow-lg cursor-pointer theme-btn-accent">
+        <button id="closeModalBtn" class="w-full py-3.5 px-6 font-bold text-base shadow-lg cursor-pointer theme-btn-accent shimmer-btn">
           Entendido, ver catálogo
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ENCABEZADO / HERO -->
-  <header class="theme-header relative overflow-hidden">
+  <header class="theme-header relative z-10 overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-12 text-center relative z-10">
-      <span class="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide uppercase mb-3.5 theme-surface theme-accent-text text-center max-w-full">
+      <span class="hero-enter hero-delay-1 inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide uppercase mb-3.5 theme-surface theme-accent-text text-center max-w-full shadow-sm">
         <i class="fa-solid fa-utensils"></i>
         <span>Plantilla Gastronómica · Estilo:</span>
         <span id="currentThemeName" class="whitespace-nowrap">Moderno / Oscuro</span>
       </span>
-      <h1 class="font-display hero-title font-bold tracking-tight mb-2.5 sm:mb-4">
+      <h1 class="hero-enter hero-delay-2 font-display hero-title font-bold tracking-tight mb-2.5 sm:mb-4">
         Sabores <span class="theme-accent-text">Artesanales</span>
       </h1>
-      <p class="max-w-2xl mx-auto theme-muted-text text-xs sm:text-base leading-relaxed">
+      <p class="hero-enter hero-delay-3 max-w-2xl mx-auto theme-muted-text text-xs sm:text-base leading-relaxed">
         Explora nuestro menú de muestra con hamburguesas gourmet, postres irresistibles y bebidas refrescantes. Cambia el tema arriba y mira cómo se transforma tu marca al instante.
       </p>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-10">
-
-    <!-- BARRA DE CATEGORÍAS FILTRABLES (sin corte lateral en móvil) -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-10">
     <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-6 sm:mb-8" id="categoryBar">
       <button data-cat="todos" class="cat-btn active px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-accent shadow-md">
         <i class="fa-solid fa-border-all mr-1"></i> Todos
@@ -373,16 +605,11 @@
       </button>
     </div>
 
-    <!-- GRILLA DE PRODUCTOS -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-      <!-- Las tarjetas se generan dinámicamente con JavaScript -->
-    </div>
-
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
   </main>
 
-  <!-- SECCIÓN DE CONTACTO / COTIZACIÓN -->
-  <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 pb-16 pt-6">
-    <div class="theme-card p-6 sm:p-10 text-center">
+  <section class="reveal-section relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-6 pb-16 pt-6">
+    <div class="theme-card p-6 sm:p-10 text-center overflow-hidden">
       <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 theme-surface theme-accent-text">
         Solo para cotizaciones
       </span>
@@ -395,21 +622,18 @@
       <a id="waQuoteLink"
          href="https://wa.me/584243731330?text=Hola%2C%20vi%20tu%20cat%C3%A1logo%20de%20demostraci%C3%B3n%20(tema%20Moderno)%20y%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20similar."
          target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-base shadow-lg shadow-emerald-500/25 transition-all">
+         class="shimmer-btn wa-pulse inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-base transition-all duration-300 hover:-translate-y-1">
         <i class="fa-brands fa-whatsapp text-xl"></i>
         Cotizar web similar por WhatsApp (+58-424-3731330)
       </a>
     </div>
   </section>
 
-  <!-- PIE DE PÁGINA -->
-  <footer class="border-t border-[var(--border-color)] py-6 text-center text-xs theme-muted-text px-4">
+  <footer class="relative z-10 border-t border-[var(--border-color)] py-6 text-center text-xs theme-muted-text px-4 backdrop-blur-sm">
     <p>© 2026 Sabores Demo — Sitio web exclusivamente de demostración. Precios y productos ficticios.</p>
   </footer>
 
-  <!-- LÓGICA DE LA APLICACIÓN -->
   <script>
-    // Nombres amigables de los 5 temas
     const nombresTemas = {
       moderno: "Moderno / Oscuro",
       rustico: "Cálido / Rústico",
@@ -418,7 +642,6 @@
       vibrante: "Vibrante / Urbano"
     };
 
-    // Productos de demostración (100% en español)
     const productos = [
       {
         id: 1,
@@ -523,10 +746,18 @@
     const themeBtns = document.querySelectorAll("[data-theme-target]");
     const currentThemeNameEl = document.getElementById("currentThemeName");
     const waQuoteLink = document.getElementById("waQuoteLink");
+    const themeFlash = document.getElementById("themeFlash");
 
-    // Cambiar el tema visual de toda la página
-    function aplicarTema(tema) {
+    function triggerThemeFlash() {
+      if (!themeFlash) return;
+      themeFlash.classList.remove("active");
+      void themeFlash.offsetWidth;
+      themeFlash.classList.add("active");
+    }
+
+    function aplicarTema(tema, withFlash = true) {
       document.documentElement.setAttribute("data-theme", tema);
+      if (withFlash) triggerThemeFlash();
       const nombreLegible = nombresTemas[tema] || tema;
       if (currentThemeNameEl) currentThemeNameEl.textContent = nombreLegible;
 
@@ -538,18 +769,35 @@
         }
       });
 
-      // Actualizar enlace de WhatsApp con el tema que le gustó al cliente
       const textoWa = `Hola, vi tu catálogo de demostración con el estilo "${nombreLegible}" y quiero cotizar una página web similar para mi negocio.`;
       waQuoteLink.href = `https://wa.me/584243731330?text=${encodeURIComponent(textoWa)}`;
     }
 
     themeBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        aplicarTema(btn.dataset.themeTarget);
+        aplicarTema(btn.dataset.themeTarget, true);
       });
     });
 
-    // Renderizar tarjetas según la categoría seleccionada
+    function attachCardEffects(card) {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    }
+
     function renderProductos(filtro = "todos") {
       try {
         grid.innerHTML = "";
@@ -557,31 +805,32 @@
           ? productos
           : productos.filter(p => p.categoria === filtro);
 
-        lista.forEach(item => {
+        lista.forEach((item, index) => {
           const card = document.createElement("article");
-          card.className = "theme-card group flex flex-col overflow-hidden";
+          card.className = "theme-card product-card group flex flex-col overflow-hidden";
+          card.style.animationDelay = `${index * 0.07}s`;
 
           card.innerHTML = `
-            <div class="relative h-52 w-full overflow-hidden theme-surface">
+            <div class="card-img-wrap relative h-52 w-full overflow-hidden theme-surface">
               <img src="${item.imagen}"
                    alt="${item.nombre}"
-                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                   class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden absolute inset-0 flex items-center justify-center theme-accent-text text-6xl">
                 <i class="fa-solid ${item.icono}"></i>
               </div>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm theme-btn-accent">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm theme-btn-accent z-10">
                 ${item.etiqueta}
               </span>
-              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-semibold theme-surface">
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-semibold theme-surface z-10">
                 ${etiquetasCat[item.categoria]}
               </span>
             </div>
 
-            <div class="flex flex-col flex-1 p-5 sm:p-6">
+            <div class="relative z-10 flex flex-col flex-1 p-5 sm:p-6">
               <div class="flex items-start justify-between gap-3 mb-2.5">
                 <h3 class="font-display text-lg font-bold leading-snug">${item.nombre}</h3>
-                <span class="shrink-0 text-lg font-extrabold theme-accent-text">$${item.precio}</span>
+                <span class="price-badge shrink-0 text-lg font-extrabold theme-accent-text">$${item.precio}</span>
               </div>
               <p class="theme-muted-text text-sm leading-relaxed flex-1 mb-5">
                 ${item.descripcion}
@@ -596,6 +845,7 @@
               </div>
             </div>
           `;
+          attachCardEffects(card);
           grid.appendChild(card);
         });
       } catch (error) {
@@ -603,7 +853,6 @@
       }
     }
 
-    // Eventos de filtrado por categoría
     catBtns.forEach(btn => {
       btn.addEventListener("click", () => {
         catBtns.forEach(b => {
@@ -616,7 +865,6 @@
       });
     });
 
-    // Cerrar el aviso modal inicial
     const demoModal = document.getElementById("demoModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
 
@@ -624,13 +872,23 @@
       demoModal.classList.add("opacity-0", "pointer-events-none");
       setTimeout(() => {
         demoModal.style.display = "none";
-      }, 300);
+      }, 320);
     });
 
-    // Inicializar al cargar
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal-section").forEach(el => observer.observe(el));
+
     window.addEventListener("DOMContentLoaded", () => {
       renderProductos("todos");
-      aplicarTema("moderno");
+      aplicarTema("moderno", false);
     });
   </script>
 </body>
