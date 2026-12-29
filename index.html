@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="moderno">
+<html lang="es" data-theme="moderno" data-device="desktop">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Sabores Demo | Catálogo Gastronómico de Demostración</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,6 +123,7 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -156,7 +157,7 @@
       background: var(--accent);
       filter: blur(110px);
       opacity: 0.14;
-      transition: background 0.6s ease, opacity 0.6s ease;
+      transition: background 0.6s ease, opacity 0.6s ease, width 0.4s ease, height 0.4s ease;
       will-change: transform;
     }
 
@@ -184,6 +185,15 @@
       opacity: 0.08;
       animation: floatOrb3 16s ease-in-out infinite alternate;
     }
+
+    [data-device="mobile"] .ambient-orb {
+      filter: blur(75px);
+      opacity: 0.11;
+    }
+
+    [data-device="mobile"] .orb-1 { width: 200px; height: 200px; }
+    [data-device="mobile"] .orb-2 { width: 220px; height: 220px; }
+    [data-device="mobile"] .orb-3 { display: none; }
 
     @keyframes floatOrb1 {
       0% { transform: translate(0, 0) scale(1); }
@@ -278,8 +288,8 @@
 
     .product-card {
       opacity: 0;
-      transform: translateY(28px) scale(0.96);
-      animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translateY(24px) scale(0.96);
+      animation: cardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes cardEnter {
@@ -289,7 +299,7 @@
       }
     }
 
-    .product-card::before {
+    [data-device="desktop"] .product-card::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -301,16 +311,31 @@
       z-index: 2;
     }
 
-    .product-card:hover::before {
+    [data-device="desktop"] .product-card:hover::before {
       opacity: 0.7;
     }
 
-    .product-card:hover {
+    [data-device="desktop"] .product-card:hover {
       border-color: var(--accent);
       box-shadow: 0 26px 50px -16px rgba(0, 0, 0, 0.5), 0 0 26px -6px var(--accent-glow);
     }
 
-    .card-img-wrap::after {
+    [data-device="mobile"] .product-card:active,
+    [data-device="tablet"] .product-card:active {
+      transform: scale(0.985);
+      border-color: var(--accent);
+    }
+
+    .card-img-wrap {
+      height: 13rem;
+      transition: height 0.3s ease;
+    }
+
+    [data-device="mobile"] .card-img-wrap {
+      height: 11.75rem;
+    }
+
+    [data-device="desktop"] .card-img-wrap::after {
       content: "";
       position: absolute;
       top: 0;
@@ -320,10 +345,9 @@
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
       transform: skewX(-25deg);
       pointer-events: none;
-      transition: none;
     }
 
-    .product-card:hover .card-img-wrap::after {
+    [data-device="desktop"] .product-card:hover .card-img-wrap::after {
       animation: imgShine 0.85s ease forwards;
     }
 
@@ -351,14 +375,27 @@
       overflow: hidden;
     }
 
-    .theme-btn-accent:hover {
-      background-color: var(--accent-hover);
-      box-shadow: 0 8px 24px -4px var(--accent-glow);
-      transform: translateY(-2px);
+    @media (hover: hover) {
+      .theme-btn-accent:hover {
+        background-color: var(--accent-hover);
+        box-shadow: 0 8px 24px -4px var(--accent-glow);
+        transform: translateY(-2px);
+      }
+      .theme-btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px -6px var(--accent-glow);
+      }
+      .theme-pill:hover {
+        transform: translateY(-2px) scale(1.04);
+      }
     }
 
-    .theme-btn-accent:active {
-      transform: scale(0.96);
+    .theme-btn-accent:active,
+    .theme-btn-outline:active,
+    .theme-pill:active {
+      transform: scale(0.95);
     }
 
     .theme-btn-outline {
@@ -367,17 +404,6 @@
       border: 1px solid var(--border-color);
       border-radius: var(--btn-radius);
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .theme-btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px -6px var(--accent-glow);
-    }
-
-    .theme-btn-outline:active {
-      transform: scale(0.96);
     }
 
     .shimmer-btn {
@@ -408,18 +434,14 @@
       position: relative;
     }
 
-    .theme-pill:hover {
-      transform: translateY(-2px) scale(1.04);
-    }
-
     .theme-pill.active {
       border-color: var(--accent);
-      transform: scale(1.06);
+      transform: scale(1.05);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent), 0 6px 18px -4px var(--accent-glow);
     }
 
     .hero-title {
-      font-size: clamp(1.75rem, 7vw, 3rem);
+      font-size: clamp(1.65rem, 6.8vw, 3.2rem);
       line-height: 1.15;
     }
 
@@ -439,9 +461,6 @@
         transform: translateY(0);
       }
     }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes bounceRight {
       0%, 100% { transform: translateX(0); }
@@ -468,7 +487,7 @@
 
     .reveal-section {
       opacity: 0;
-      transform: translateY(34px);
+      transform: translateY(30px);
       transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -490,9 +509,29 @@
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.3s ease;
     }
 
-    .product-card:hover .price-badge {
+    [data-device="desktop"] .product-card:hover .price-badge {
       transform: scale(1.1);
       text-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    [data-device="mobile"] .adaptive-pad {
+      padding-left: 0.85rem;
+      padding-right: 0.85rem;
+    }
+
+    [data-device="desktop"] .adaptive-pad {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    [data-device="mobile"] .cat-btn {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.78rem;
+    }
+
+    [data-device="desktop"] .cat-btn {
+      padding: 0.65rem 1.25rem;
+      font-size: 0.875rem;
     }
   </style>
 </head>
@@ -511,7 +550,7 @@
   </div>
 
   <section aria-label="Selector de temas" class="relative z-30 border-b border-[var(--border-color)] theme-surface">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
+    <div class="max-w-6xl mx-auto adaptive-pad py-2.5 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
       <div class="flex items-center justify-center gap-1.5 text-center lg:text-left">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider theme-btn-accent shadow-sm shimmer-btn">
           <i class="fa-solid fa-palette"></i> ¡Cambia el estilo aquí!
@@ -574,7 +613,7 @@
   </div>
 
   <header class="theme-header relative z-10 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-12 text-center relative z-10">
+    <div class="max-w-6xl mx-auto adaptive-pad py-7 sm:py-12 text-center relative z-10">
       <span class="hero-enter hero-delay-1 inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide uppercase mb-3.5 theme-surface theme-accent-text text-center max-w-full shadow-sm">
         <i class="fa-solid fa-utensils"></i>
         <span>Plantilla Gastronómica · Estilo:</span>
@@ -589,42 +628,42 @@
     </div>
   </header>
 
-  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-10">
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto adaptive-pad py-5 sm:py-10">
     <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-6 sm:mb-8" id="categoryBar">
-      <button data-cat="todos" class="cat-btn active px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-accent shadow-md">
+      <button data-cat="todos" class="cat-btn active font-semibold cursor-pointer theme-btn-accent shadow-md">
         <i class="fa-solid fa-border-all mr-1"></i> Todos
       </button>
-      <button data-cat="platos" class="cat-btn px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-outline">
+      <button data-cat="platos" class="cat-btn font-semibold cursor-pointer theme-btn-outline">
         <i class="fa-solid fa-burger mr-1"></i> Platos Fuertes
       </button>
-      <button data-cat="postres" class="cat-btn px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-outline">
+      <button data-cat="postres" class="cat-btn font-semibold cursor-pointer theme-btn-outline">
         <i class="fa-solid fa-cake-candles mr-1"></i> Postres
       </button>
-      <button data-cat="bebidas" class="cat-btn px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold cursor-pointer theme-btn-outline">
+      <button data-cat="bebidas" class="cat-btn font-semibold cursor-pointer theme-btn-outline">
         <i class="fa-solid fa-mug-hot mr-1"></i> Bebidas
       </button>
     </div>
 
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
   </main>
 
-  <section class="reveal-section relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-6 pb-16 pt-6">
-    <div class="theme-card p-6 sm:p-10 text-center overflow-hidden">
+  <section class="reveal-section relative z-10 max-w-4xl w-full mx-auto adaptive-pad pb-16 pt-6">
+    <div class="theme-card p-5 sm:p-10 text-center overflow-hidden">
       <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 theme-surface theme-accent-text">
         Solo para cotizaciones
       </span>
-      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-3">
+      <h2 class="font-display text-xl sm:text-3xl font-bold mb-3">
         ¿Te gustó alguno de estos estilos para tu negocio?
       </h2>
-      <p class="theme-muted-text text-sm sm:text-base max-w-xl mx-auto mb-7">
+      <p class="theme-muted-text text-xs sm:text-base max-w-xl mx-auto mb-7">
         Este menú es solo una demostración visual. Si deseas cotizar un catálogo digital personalizado con tu logo, colores y precios, escríbeme directamente por WhatsApp.
       </p>
       <a id="waQuoteLink"
          href="https://wa.me/584243731330?text=Hola%2C%20vi%20tu%20cat%C3%A1logo%20de%20demostraci%C3%B3n%20(tema%20Moderno)%20y%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20similar."
          target="_blank" rel="noopener noreferrer"
-         class="shimmer-btn wa-pulse inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-base transition-all duration-300 hover:-translate-y-1">
+         class="shimmer-btn wa-pulse inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-sm sm:text-base transition-all duration-300 w-full sm:w-auto">
         <i class="fa-brands fa-whatsapp text-xl"></i>
-        Cotizar web similar por WhatsApp (+58-424-3731330)
+        <span>Cotizar web similar por WhatsApp (+58-424-3731330)</span>
       </a>
     </div>
   </section>
@@ -748,6 +787,21 @@
     const waQuoteLink = document.getElementById("waQuoteLink");
     const themeFlash = document.getElementById("themeFlash");
 
+    let currentDevice = "desktop";
+
+    function detectAndAdaptDevice() {
+      const width = window.innerWidth;
+      const isTouch = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window);
+      if (width < 640 || (isTouch && width < 768)) {
+        currentDevice = "mobile";
+      } else if (width < 1024 || isTouch) {
+        currentDevice = "tablet";
+      } else {
+        currentDevice = "desktop";
+      }
+      document.documentElement.setAttribute("data-device", currentDevice);
+    }
+
     function triggerThemeFlash() {
       if (!themeFlash) return;
       themeFlash.classList.remove("active");
@@ -781,6 +835,7 @@
 
     function attachCardEffects(card) {
       card.addEventListener("mousemove", (e) => {
+        if (currentDevice !== "desktop") return;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -808,10 +863,10 @@
         lista.forEach((item, index) => {
           const card = document.createElement("article");
           card.className = "theme-card product-card group flex flex-col overflow-hidden";
-          card.style.animationDelay = `${index * 0.07}s`;
+          card.style.animationDelay = `${index * (currentDevice === "mobile" ? 0.05 : 0.07)}s`;
 
           card.innerHTML = `
-            <div class="card-img-wrap relative h-52 w-full overflow-hidden theme-surface">
+            <div class="card-img-wrap relative w-full overflow-hidden theme-surface">
               <img src="${item.imagen}"
                    alt="${item.nombre}"
                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
@@ -827,15 +882,15 @@
               </span>
             </div>
 
-            <div class="relative z-10 flex flex-col flex-1 p-5 sm:p-6">
-              <div class="flex items-start justify-between gap-3 mb-2.5">
-                <h3 class="font-display text-lg font-bold leading-snug">${item.nombre}</h3>
-                <span class="price-badge shrink-0 text-lg font-extrabold theme-accent-text">$${item.precio}</span>
+            <div class="relative z-10 flex flex-col flex-1 p-4 sm:p-6">
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <h3 class="font-display text-base sm:text-lg font-bold leading-snug">${item.nombre}</h3>
+                <span class="price-badge shrink-0 text-base sm:text-lg font-extrabold theme-accent-text">$${item.precio}</span>
               </div>
-              <p class="theme-muted-text text-sm leading-relaxed flex-1 mb-5">
+              <p class="theme-muted-text text-xs sm:text-sm leading-relaxed flex-1 mb-4 sm:mb-5">
                 ${item.descripcion}
               </p>
-              <div class="pt-4 border-t border-[var(--border-color)] flex items-center justify-between text-xs theme-muted-text">
+              <div class="pt-3.5 sm:pt-4 border-t border-[var(--border-color)] flex items-center justify-between text-[11px] sm:text-xs theme-muted-text">
                 <span class="inline-flex items-center gap-1.5">
                   <i class="fa-solid ${item.icono} theme-accent-text"></i> Precio referencial USD
                 </span>
@@ -882,11 +937,18 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
 
     document.querySelectorAll(".reveal-section").forEach(el => observer.observe(el));
 
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(detectAndAdaptDevice, 120);
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
+      detectAndAdaptDevice();
       renderProductos("todos");
       aplicarTema("moderno", false);
     });
